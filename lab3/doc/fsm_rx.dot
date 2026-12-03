@@ -1,0 +1,23 @@
+digraph i2c_master_rx {
+  rankdir=TB; bgcolor=white; pad=0.3; nodesep=0.9; ranksep=0.5;
+  node [shape=ellipse, style="filled", gradientangle=270, fontname="DejaVu Sans", fontsize=11, width=1.9, height=0.8, fillcolor="#ffffff:#ffe0b2", color="#e65100", penwidth=1.8];
+  edge [fontname="DejaVu Sans Mono", fontsize=9, color="#e65100", fontcolor="#37474f", penwidth=1.4, arrowhead=vee];
+  label="i2c_master_rx: читання байта"; labelloc=b; fontname="DejaVu Sans"; fontsize=13;
+  IDLE  [label="IDLE\nSCL=1, SDA=1", fillcolor="#ffffff:#ffb74d", penwidth=3, peripheries=2];
+  START [label="START\nSDA↓ при SCL=1"];
+  ADDR  [label="ADDR\n7 біт + R"];
+  AACK  [label="AACK\nчитання ACK"];
+  DATA  [label="DATA\nприйом 8 біт"];
+  MNACK [label="MNACK\nMaster: NACK"];
+  STOP  [label="STOP\nrx_data, rx_valid"];
+  IDLE -> START [label="start"];
+  START -> ADDR;
+  ADDR -> ADDR [label="bit_idx≠0"];
+  ADDR -> AACK [label="bit_idx=0"];
+  AACK -> DATA [label="ACK"];
+  AACK:e -> STOP:e [label="NACK", style=dashed];
+  DATA -> DATA [label="q2: shreg←SDA"];
+  DATA -> MNACK [label="8 біт"];
+  MNACK -> STOP;
+  STOP -> IDLE [label="done", constraint=false];
+}

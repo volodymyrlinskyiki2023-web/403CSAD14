@@ -1,0 +1,13 @@
+VCD info: dumpfile tb_i2c.vcd opened for output.
+=== TEST 1: Tx - master write to slave 0x68 ===
+TEST1 OK  : write 0x4B -> slave reg = 0x4b, ACK
+TEST1 OK  : write 0xE2 -> slave reg = 0xe2, ACK
+=== TEST 2: Rx - master read from slave 0x68 ===
+TEST2 OK  : read slave reg -> rd_data = 0xe2, master NACK
+TEST2 OK  : read slave reg -> rd_data = 0x37, master NACK
+=== TEST 3: access to absent address 0x1C ===
+TEST3 OK  : write to 0x1C -> NACK, slave reg unchanged (0x37)
+TEST3 OK  : read from 0x1C -> NACK, rd_valid not asserted
+=== ALL TESTS PASSED ===
+simulation finished @  437.2 us
+../tb/tb_i2c.v:222: $finish called at 437239497 (1ps)
