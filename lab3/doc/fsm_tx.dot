@@ -1,0 +1,23 @@
+digraph i2c_master_tx {
+  rankdir=TB; bgcolor=white; pad=0.3; nodesep=0.9; ranksep=0.5;
+  node [shape=ellipse, style="filled", gradientangle=270, fontname="DejaVu Sans", fontsize=11, width=1.9, height=0.8, fillcolor="#ffffff:#bbdefb", color="#0d47a1", penwidth=1.8];
+  edge [fontname="DejaVu Sans Mono", fontsize=9, color="#0d47a1", fontcolor="#37474f", penwidth=1.4, arrowhead=vee];
+  label="i2c_master_tx: запис байта (кожен біт = 4 фази qtick)"; labelloc=b; fontname="DejaVu Sans"; fontsize=13;
+  IDLE  [label="IDLE\nSCL=1, SDA=1", fillcolor="#ffffff:#64b5f6", penwidth=3, peripheries=2];
+  START [label="START\nSDA↓ при SCL=1"];
+  ADDR  [label="ADDR\n7 біт + W"];
+  AACK  [label="AACK\nчитання ACK"];
+  DATA  [label="DATA\n8 біт (MSB)"];
+  DACK  [label="DACK\nчитання ACK"];
+  STOP  [label="STOP\nSDA↑ при SCL=1"];
+  IDLE -> START [label="start"];
+  START -> ADDR;
+  ADDR -> ADDR [label="bit_idx≠0"];
+  ADDR -> AACK [label="bit_idx=0"];
+  AACK -> DATA [label="ACK (SDA=0)"];
+  AACK:e -> STOP:e [label="NACK", style=dashed];
+  DATA -> DATA [label="bit_idx≠0"];
+  DATA -> DACK [label="bit_idx=0"];
+  DACK -> STOP;
+  STOP -> IDLE [label="done", constraint=false];
+}
